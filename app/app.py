@@ -6,6 +6,15 @@ import gradio as gr
 import core
 import heston as H
 
+try:  # Hugging Face ZeroGPU hardware refuses to start an app with no @spaces.GPU function; all real work here runs on CPU.
+    import spaces
+
+    @spaces.GPU
+    def _zerogpu_placeholder():
+        return None
+except ImportError:
+    pass
+
 MODELS = core.get_models()
 LB, UB = H.LB, H.UB
 INTRO = """# Accurate but inconsistent

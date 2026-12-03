@@ -17,11 +17,18 @@ A Gradio app (`app/`) that illustrates the findings. It is not evidence: the mod
     pip install -r app/requirements.txt
     python app/app.py
 
-## Deploy on Hugging Face Spaces (free CPU tier; the Space sleeps when idle and wakes on the first visit)
-1. Create a free account at huggingface.co and a new Space: SDK Gradio, public (hardware: CPU basic).
-2. `python scripts/build_space.py`, then upload the contents of `dist/space/` to the Space (web "Files" tab, or `git clone` the Space and copy them in, then push).
-3. The Space builds in a few minutes. Add the link to the README and the slides.
+## Deployed
+Live at https://huggingface.co/spaces/Solar-Prince/neural-option-pricing (deployed 3 December 2026).
+
+## Deploy or update on Hugging Face Spaces
+1. Gradio Spaces on free CPU hardware now need a PRO subscription; a free account gets ZeroGPU hardware instead. ZeroGPU refuses to start an app
+   with no `@spaces.GPU` function, so `app/app.py` defines an empty one (import guarded, so local runs need no `spaces` package). All the work
+   still runs on CPU, so the GPU quota is not used. The Space sleeps after about 48 hours idle and wakes on the next visit.
+2. `python scripts/build_space.py`, then upload the contents of `dist/space/` to the Space (web "Files" tab, or
+   `hf upload Solar-Prince/neural-option-pricing dist/space . --repo-type space` after `hf auth login` with a write token).
+3. The Space builds in about a minute.
 
 ## Limits
 - Whether a live demo fits the presentation slot is not confirmed with the instructor; the app also works as screenshots.
+- The Space is under one team member's personal Hugging Face account (Solar-Prince).
 - One seed per network: a different seed would break in different places. The "worst of 300" figure is for this network only.
