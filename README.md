@@ -68,4 +68,6 @@ findings and limits are in `docs/experiments.md`.
 Data and base architecture from the authors' MIT-licensed repository, cited above.
 
 ## Demo
+Live demo: https://huggingface.co/spaces/Solar-Prince/neural-option-pricing (sleeps when idle; the first visit wakes it in about a minute).
+
 `python app/app.py` runs the Gradio demo locally; `python scripts/build_space.py` builds the Hugging Face Space folder. See docs/demo.md.
