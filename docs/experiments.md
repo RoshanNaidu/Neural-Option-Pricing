@@ -159,7 +159,7 @@ grid network (30 x 3), so "pointwise" against "grid" is not a capacity-matched c
 ### 3. Label noise hurts consistency much more than accuracy, and data removes the effect
 
 Grid network (base architecture), noise 0 to 2 percent: at 2,000 surfaces RMSE rises 30 percent (1.65e-3 to 2.14e-3) while the
-violating share rises from 0.3 to **4.6 percent** [2.9, 6.8]; at 10,000 from 0.1 to 1.5 percent; at 50,000 it is 0.2 percent
+violating share rises from 0.3 to **4.6 percent** [2.9, 6.8]; at 10,000 from 0.1 to 1.4 percent; at 50,000 it is 0.2 percent
 and at 250,000 0.10 to 0.14 percent, essentially no change. Ridge: 3.0 to 23 percent at 2,000, 1.9 to 3.9 percent at 50,000, 1.9 to 1.9 percent
 at 250,000. The extra violations are convexity violations (ridge at 2,000: 0.4 to 20.5 percent), and they are not tiny:
 18.9 percent of ridge surfaces exceed 1e-4 in violation size at that setting, 3.1 percent for the grid network. The Gaussian
@@ -181,8 +181,8 @@ of surfaces, its bias and variance terms are of similar size (1.2e-6 and 1.5e-6 
 lightly noisy labels (0 to 0.5 percent) there is **no violating interior surface** in any run (upper bound 0.005 percent per
 surface at 10 seeds), with violations confined to the boundary region (0.1 to 0.6 percent). Interior violations appear only at 2
 percent noise and small data: 0.91 percent at 2,000 surfaces and 0.16 percent at 10,000, and none at 50,000 or 250,000. The paired
-differences are positive (noise 2 percent minus 0 at n=2,000: +0.95 points [+0.23, +1.95]; 2,000 minus 50,000 at 2 percent noise:
-+0.93 points [+0.22, +2.01]), so there the violations rise as data shrink and noise grows, as H2 says. For ridge, boosting and
+differences are positive (noise 2 percent minus 0 at n=2,000: +0.93 points [+0.19, +1.89]; 2,000 minus 50,000 at 2 percent noise:
++0.92 points [+0.19, +1.90]), so there the violations rise as data shrink and noise grows, as H2 says. For ridge, boosting and
 the GP there are interior violations at every setting (ridge 0.4 to 0.7 percent at zero noise; GP and boosting similar, GP 30 to 35
 percent with noise). **Verdict:** for the base network H2 holds only when labels are noisy and data are scarce; with clean labels
 the criterion "refuted if violations appear only near the bounds" is met. **Variance and violations move together** (Spearman
@@ -192,8 +192,8 @@ mechanism: both quantities fall with data and rise with noise, so the correlatio
 
 ### 6. Capacity interacts with noise
 
-At 10,000 surfaces and 2 percent noise, wider networks violate far more than the base (30 x 3): 6.0 percent [2.6, 11.6] for width
-128 and 9.1 percent [3.7, 17.6] for width 256, against 1.5 percent [0.7, 2.3], with interior rates 2.7 and 4.3 percent against
+At 10,000 surfaces and 2 percent noise, wider networks violate far more than the base (30 x 3): 6.1 percent [2.6, 11.5] for width
+128 and 9.4 percent [3.6, 17.3] for width 256, against 1.4 percent [0.7, 2.3], with interior rates 2.8 and 4.6 percent against
 0.2 percent, while their RMSE is no better (1.61e-3 and 1.71e-3 against 1.52e-3). With clean labels every variant is consistent
 (at most 0.2 percent of surfaces). Depth (2, 4, 6) and the activation (softplus, ReLU) show no clear effect at 5 seeds. This is the
 pattern expected if larger networks fit label noise, but it rests on 5 seeds and one size.
