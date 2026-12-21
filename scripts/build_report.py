@@ -1,4 +1,5 @@
 """Build docs/report/report.docx and report.pdf from docs/report/report.md (needs pandoc, python-docx and LibreOffice).
+Warning: this overwrites report.pdf, which is now the final report and was not built by this script.
 Usage: python scripts/build_report.py"""
 import os, subprocess
 import docx
